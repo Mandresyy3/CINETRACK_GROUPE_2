@@ -4,7 +4,9 @@ import javax.swing.*;
 
 import Controleur.SeanceControleur;
 import Modele.Seance;
+import Modele.Role;
 import View.Admin.PaneauAdmin;
+import View.Gestionnaire.PaneauStatistiques;
 import util.GeneralFont;
 
 import java.awt.*;
@@ -19,6 +21,7 @@ public class FenetrePrincipale extends JFrame {
     PaneauFilms films;
     PaneauSeances seances;
     PaneauAdmin admin;
+    PaneauStatistiques statistiques;
 
     // liste des boutons du menu, pour gerer l'etat "actif"
     private final ArrayList<Roundedbutton> boutonsMenu = new ArrayList<>();
@@ -26,12 +29,20 @@ public class FenetrePrincipale extends JFrame {
     // Acces à l'adminitration :
     public static boolean isadmin;
     public static int user_id;
+    // Rôle de l'utilisateur connecté (ADMIN, GESTIONNAIRE ou CAISSIER)
+    public static Role role;
+
+    /** Vrai uniquement si l'utilisateur connecté est le gestionnaire. */
+    public static boolean estGestionnaire() {
+        return role == Role.GESTIONNAIRE;
+    }
 
     public static final int LARGEUR_MENU = 320;
     public static final String PAGE_PRICIPALE = "principale";
     public static final String PAGE_FILM = "Films";
     public static final String PAGE_SEANCES = "Seances";
     public static final String PAGE_ADMIN = "admin panel";
+    public static final String PAGE_STATS = "statistiques";
 
     public static Color font = UITheme.BG_MAIN;
 
@@ -50,6 +61,11 @@ public class FenetrePrincipale extends JFrame {
         if (isadmin) {
             admin = new PaneauAdmin();
             panelGenerale.add(admin, admin.getName());
+        }
+        // la page des statistiques n'existe que pour le gestionnaire
+        if (estGestionnaire()) {
+            statistiques = new PaneauStatistiques();
+            panelGenerale.add(statistiques, statistiques.getName());
         }
 
         panelGenerale.add(films, films.getName());
@@ -158,17 +174,15 @@ public class FenetrePrincipale extends JFrame {
         panelBouton.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
 
         ArrayList<String> boutons = new ArrayList<>();
+        boutons.add("Seances");
+        boutons.add("Films");
         if (isadmin) {
-            String[] boutonsText = { "Seances", "Films", "Admin menu", "Quiter" };
-            for (String boutonLabel : boutonsText) {
-                boutons.add(boutonLabel);
-            }
-        } else {
-            String[] boutonsText = { "Seances", "Films", "Quiter" };
-            for (String boutonLabel : boutonsText) {
-                boutons.add(boutonLabel);
-            }
+            boutons.add("Admin menu");
         }
+        if (estGestionnaire()) {
+            boutons.add("Statistiques");
+        }
+        boutons.add("Quiter");
 
         JLabel label = new JLabel();
         label.setIcon(ChargerLogo());
@@ -196,6 +210,12 @@ public class FenetrePrincipale extends JFrame {
                     case "Admin menu":
                         bouton.setActive(true);
                         card.show(panelGenerale, PAGE_ADMIN);
+                        break;
+                    case "Statistiques":
+                        if (estGestionnaire()) {
+                            bouton.setActive(true);
+                            card.show(panelGenerale, PAGE_STATS);
+                        }
                         break;
                     case "Quiter":
                         System.exit(0);

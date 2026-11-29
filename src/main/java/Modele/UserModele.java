@@ -3,18 +3,19 @@ package Modele;
 public class UserModele {
     private String userName;
     private String mp;
-    private Boolean admin ;
+    private Role role;
     private int id;
 
-    public UserModele(String userName, String mp,Boolean admin ) {
+    public UserModele(String userName, String mp, Role role) {
         this.userName = userName;
         this.mp = mp;
-        this.admin = admin;
+        this.role = role;
     }
-    public UserModele(String userName, String mp,Boolean admin,int id) {
+
+    public UserModele(String userName, String mp, Role role, int id) {
         this.userName = userName;
         this.mp = mp;
-        this.admin = admin;
+        this.role = role;
         this.id = id;
     }
 
@@ -25,9 +26,19 @@ public class UserModele {
     public String getMp() {
         return mp;
     }
-    public Boolean isAdmin(){
-        return admin;
+
+    public Role getRole() {
+        return role;
     }
+
+    public boolean isAdmin() {
+        return role == Role.ADMIN;
+    }
+
+    public boolean isGestionnaire() {
+        return role == Role.GESTIONNAIRE;
+    }
+
     public int getId() {
         return id;
     }

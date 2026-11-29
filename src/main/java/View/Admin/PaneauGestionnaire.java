@@ -8,6 +8,7 @@ import java.util.HashMap;
 import java.util.List;
 
 import Controleur.UserControleur;
+import Modele.Role;
 import Modele.UserModele;
 import View.*;
 
@@ -24,7 +25,7 @@ public class PaneauGestionnaire extends AbstractPanel {
         setBackground(FenetrePrincipale.font);
 
         // ===== HEADER =====
-        JLabel header = createHeader("GESTION DES GESTIONNAIRES");
+        JLabel header = createHeader("GESTION DES UTILISATEURS");
 
         JPanel topPanel = new JPanel(new BorderLayout());
         topPanel.setBackground(FenetrePrincipale.font);
@@ -34,7 +35,7 @@ public class PaneauGestionnaire extends AbstractPanel {
         add(topPanel, BorderLayout.NORTH);
 
         // Classe anonyme pour modifier le comportement des cellules du tableau
-        model = new DefaultTableModel(new String[] { "ID", "Login", "Admin" }, 0) {
+        model = new DefaultTableModel(new String[] { "ID", "Login", "Rôle" }, 0) {
             public boolean isCellEditable(int row, int column) {
                 return false;
             }
@@ -127,7 +128,7 @@ public class PaneauGestionnaire extends AbstractPanel {
                 model.addRow(new Object[] {
                         u.getId(),
                         u.getUserName(),
-                        u.isAdmin()
+                        u.getRole()
                 });
             }
         }
@@ -137,21 +138,27 @@ public class PaneauGestionnaire extends AbstractPanel {
     private void ajouter() {
         JTextField login = new JTextField();
         JPasswordField mdp = new JPasswordField();
+        JComboBox<Role> role = new JComboBox<>(Role.values());
+        role.setSelectedItem(Role.CAISSIER);
 
         Object[] message = {
                 "Login:", login,
-                "Mot de passe:", mdp
+                "Mot de passe:", mdp,
+                "Rôle:", role
         };
 
-        int option = JOptionPane.showConfirmDialog(null, message, "Ajouter gestionnaire", JOptionPane.OK_CANCEL_OPTION);
+        int option = JOptionPane.showConfirmDialog(null, message, "Ajouter un utilisateur", JOptionPane.OK_CANCEL_OPTION);
 
         if (option == JOptionPane.OK_OPTION) {
             HashMap<String, String> data = new HashMap<>();
             data.put("login", login.getText());
             data.put("mp", new String(mdp.getPassword()));
+            data.put("role", role.getSelectedItem().toString());
 
             try {
-                controleur.ajouterGestionaire(data);
+                if (!controleur.ajouterGestionaire(data)) {
+                    JOptionPane.showMessageDialog(null, "Utilisateur non créé (login déjà utilisé ?)");
+                }
                 chargerUsers();
             } catch (NoSuchAlgorithmException ex) {
                 ex.printStackTrace();
@@ -187,19 +194,17 @@ public class PaneauGestionnaire extends AbstractPanel {
             return;
         }
         String loginActuel = model.getValueAt(row, 1).toString();
-        String AdminVAlue = model.getValueAt(row, 2).toString();
+        Role roleActuel = Role.depuisTexte(model.getValueAt(row, 2).toString());
         int id = Integer.parseInt(model.getValueAt(row, 0).toString());
 
         JTextField nouveauLogin = new JTextField(loginActuel);
 
-        JComboBox<Boolean> admin = new JComboBox<>();
-
-        admin.addItem(Boolean.parseBoolean(AdminVAlue));
-        admin.addItem(!Boolean.parseBoolean(AdminVAlue));
+        JComboBox<Role> roleBox = new JComboBox<>(Role.values());
+        roleBox.setSelectedItem(roleActuel);
 
         Object[] message = {
                 "Nouveau login:", nouveauLogin,
-                "Admin:", admin
+                "Rôle:", roleBox
         };
 
         int option = JOptionPane.showConfirmDialog(null, message, "Modifier utilisateur", JOptionPane.OK_CANCEL_OPTION);
@@ -207,15 +212,14 @@ public class PaneauGestionnaire extends AbstractPanel {
         if (option == JOptionPane.OK_OPTION) {
             HashMap<String,String> data = new HashMap<>();
             data.put("name", nouveauLogin.getText());
-            String isAdmin = admin.getSelectedItem().toString();
-            data.put("admin", isAdmin);
+            data.put("role", roleBox.getSelectedItem().toString());
 
             boolean changement = controleur.update(id,data);
             if(changement){
-            JOptionPane.showMessageDialog(null, "Informations modifiées avec succés");
-            chargerUsers();
+                JOptionPane.showMessageDialog(null, "Informations modifiées avec succés");
+                chargerUsers();
             }else{
-            JOptionPane.showMessageDialog(null, "Un probleme est survenu");
+                JOptionPane.showMessageDialog(null, "Un probleme est survenu");
             }
         }
 

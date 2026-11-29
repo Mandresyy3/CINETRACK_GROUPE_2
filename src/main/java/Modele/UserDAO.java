@@ -24,8 +24,8 @@ public class UserDAO extends DataBaseConn {
 
         List<UserModele> users = new ArrayList<>();
 
-        try (Connection c = getConnection(); 
-                PreparedStatement stmt = c.prepareStatement(sql)) {
+        try (Connection c = getConnection();
+             PreparedStatement stmt = c.prepareStatement(sql)) {
 
             ResultSet rs = stmt.executeQuery();
 
@@ -33,7 +33,7 @@ public class UserDAO extends DataBaseConn {
                 users.add(new UserModele(
                         rs.getString("login"),
                         "",
-                        rs.getBoolean("admin"),
+                        Role.depuisTexte(rs.getString("role")),
                         rs.getInt("id")));
             }
 
@@ -46,10 +46,10 @@ public class UserDAO extends DataBaseConn {
 
     public boolean ajouter(UserModele user) {
 
-        String sql = "INSERT INTO utilisateur (login,motDePasse,admin) VALUES (?,?,?)";
+        String sql = "INSERT INTO utilisateur (login,motDePasse,role) VALUES (?,?,?)";
 
         try (Connection c = getConnection();
-                PreparedStatement stmt = c.prepareStatement(sql)) {
+             PreparedStatement stmt = c.prepareStatement(sql)) {
             super.changeUserID(c , FenetrePrincipale.user_id);   // <-- ajouté
 
             // on hash le mot de passe
@@ -57,8 +57,8 @@ public class UserDAO extends DataBaseConn {
 
             stmt.setString(1, user.getUserName());
             stmt.setString(2, hashedPSW);
-            stmt.setBoolean(3, user.isAdmin());
-            return stmt.execute();
+            stmt.setString(3, user.getRole().name());
+            return stmt.executeUpdate() > 0;
         } catch (SQLException sqle) {
             System.out.println("Message " + sqle.getMessage());
         } catch (Exception e) {
@@ -72,7 +72,7 @@ public class UserDAO extends DataBaseConn {
         String sql = "SELECT motDePasse FROM utilisateur WHERE login = ?";
 
         try (Connection c = getConnection();
-                PreparedStatement stmt = c.prepareStatement(sql);) {
+             PreparedStatement stmt = c.prepareStatement(sql);) {
 
             stmt.setString(1, user.getUserName());
 
@@ -98,7 +98,7 @@ public class UserDAO extends DataBaseConn {
         String sql = "DELETE FROM utilisateur WHERE login = ?";
 
         try (Connection c = getConnection();
-                PreparedStatement pstmt = c.prepareStatement(sql)) {
+             PreparedStatement pstmt = c.prepareStatement(sql)) {
             pstmt.setString(1, userName);
             super.changeUserID(c , FenetrePrincipale.user_id);   // <-- ajouté
 
@@ -109,33 +109,34 @@ public class UserDAO extends DataBaseConn {
         return false;
     }
 
-    public boolean isAdmin(UserModele user) {
-        String sql = "SELECT admin FROM utilisateur WHERE login = ?";
+    /** Renvoie le rôle de l'utilisateur (null si le login n'existe pas). */
+    public Role getRole(UserModele user) {
+        String sql = "SELECT role FROM utilisateur WHERE login = ?";
 
         try (Connection c = getConnection();
-                PreparedStatement pstmt = c.prepareStatement(sql)) {
+             PreparedStatement pstmt = c.prepareStatement(sql)) {
 
             pstmt.setString(1, user.getUserName());
             ResultSet rs = pstmt.executeQuery();
 
             if (rs.next()) {
-                return rs.getBoolean("admin");
+                return Role.depuisTexte(rs.getString("role"));
             }
 
         } catch (Exception e) {
             System.out.println("non + " + e.getLocalizedMessage());
         }
-        return false;
+        return null;
     }
 
     public boolean update(UserModele user) {
 
-        String sql = "UPDATE utilisateur SET login = ?, admin = ? WHERE id = ?";
+        String sql = "UPDATE utilisateur SET login = ?, role = ? WHERE id = ?";
 
         try (Connection c = getConnection();
-                PreparedStatement stmt = c.prepareStatement(sql)) {
+             PreparedStatement stmt = c.prepareStatement(sql)) {
             stmt.setString(1, user.getUserName());
-            stmt.setBoolean(2, user.isAdmin());
+            stmt.setString(2, user.getRole().name());
             stmt.setInt(3, user.getId());
             super.changeUserID(c , FenetrePrincipale.user_id);   // <-- ajouté
 
@@ -155,7 +156,7 @@ public class UserDAO extends DataBaseConn {
         String sql = "SELECT id FROM utilisateur WHERE login = ?";
 
         try (Connection c = getConnection();
-                PreparedStatement pstmt = c.prepareStatement(sql)) {
+             PreparedStatement pstmt = c.prepareStatement(sql)) {
 
             pstmt.setString(1, gestionnaire.getUserName());
             ResultSet rs = pstmt.executeQuery();
