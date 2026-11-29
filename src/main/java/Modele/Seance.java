@@ -43,6 +43,10 @@ public class Seance {
     // Getters et Setters obligatoires
     public int getIdSeance() { return idSeance; }
     public void setIdSeance(int id) { this.idSeance = id; }
+
+    // Alias pour compatibilité
+    public int getId() { return idSeance; }
+    public void setId(int id) { this.idSeance = id; }
  
     public int getIdFilm() { return idFilm; }
     public void setIdFilm(int idFilm) { this.idFilm = idFilm; }
