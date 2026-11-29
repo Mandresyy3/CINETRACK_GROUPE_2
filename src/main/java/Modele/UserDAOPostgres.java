@@ -4,15 +4,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 import Connexion.DataBaseConn;
-import View.FenetrePrincipale;
 import dao.UserDAO;
+import util.SessionUtilisateur;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-import util.HashUtil;
 
 public class UserDAOPostgres extends DataBaseConn implements UserDAO {
     // objet pour hasher les mots de passe
@@ -50,17 +49,15 @@ public class UserDAOPostgres extends DataBaseConn implements UserDAO {
     @Override
     public boolean ajouter(UserModele user) {
 
-        String sql = "INSERT INTO utilisateur (login,motDePasse,admin) VALUES (?,?,?)";
+        String sql = "INSERT INTO utilisateur (login,motdepasse,admin) VALUES (?,?,?)";
 
         try (Connection c = getConnection();
                 PreparedStatement stmt = c.prepareStatement(sql)) {
-            super.changeUserID(c , FenetrePrincipale.user_id);   // <-- ajouté
+            super.changeUserID(c, SessionUtilisateur.getUserId());
 
-            // on hash le mot de passe
-            String hashedPSW = HashUtil.HashMDP(user.getMp());
-
+            // Mot de passe en clair (sans hachage)
             stmt.setString(1, user.getUserName());
-            stmt.setString(2, hashedPSW);
+            stmt.setString(2, user.getMp());
             stmt.setBoolean(3, user.isAdmin());
             return stmt.executeUpdate() > 0;
         } catch (SQLException sqle) {
@@ -70,7 +67,6 @@ public class UserDAOPostgres extends DataBaseConn implements UserDAO {
                 System.err.println("Erreur SQL : " + sqle.getMessage());
             }
         } catch (Exception e) {
-            // TODO Auto-generated catch block
             e.printStackTrace();
         }
         return false;
@@ -78,29 +74,25 @@ public class UserDAOPostgres extends DataBaseConn implements UserDAO {
 
     @Override
     public boolean verfier(UserModele user) {
-        String sql = "SELECT motDePasse FROM utilisateur WHERE login = ?";
+        String sql = "SELECT motdepasse FROM utilisateur WHERE login = ?";
 
         try (Connection c = getConnection();
-                PreparedStatement stmt = c.prepareStatement(sql);) {
+                PreparedStatement stmt = c.prepareStatement(sql)) {
 
             stmt.setString(1, user.getUserName());
 
-            ResultSet rs = stmt.executeQuery();
-            if (rs.next()) {
-                String mp = HashUtil.HashMDP(user.getMp());
-
-                if (rs.getString("motDePasse").equals(mp)) {
-                    return true;
-                } else {
-                    return false;
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    String mdpStocke = rs.getString("motdepasse");
+                    return user.getMp().equals(mdpStocke);
                 }
             }
 
         } catch (Exception e) {
-            System.err.println("Message : " + e.getMessage());
+            System.err.println("ERREUR SQL : " + e.getMessage());
+            e.printStackTrace();
         }
         return false;
-
     }
 
     @Override
@@ -110,7 +102,7 @@ public class UserDAOPostgres extends DataBaseConn implements UserDAO {
         try (Connection c = getConnection();
                 PreparedStatement pstmt = c.prepareStatement(sql)) {
             pstmt.setString(1, userName);
-            super.changeUserID(c , FenetrePrincipale.user_id);   // <-- ajouté
+            super.changeUserID(c , SessionUtilisateur.getUserId());   // <-- ajouté
 
             return pstmt.executeUpdate() > 0;
         } catch (Exception e) {
@@ -149,7 +141,7 @@ public class UserDAOPostgres extends DataBaseConn implements UserDAO {
             stmt.setString(1, user.getUserName());
             stmt.setBoolean(2, user.isAdmin());
             stmt.setInt(3, user.getId());
-            super.changeUserID(c , FenetrePrincipale.user_id);   // <-- ajouté
+            super.changeUserID(c , SessionUtilisateur.getUserId());   // <-- ajouté
 
             // executeUpdate() renvoie le nombre de lignes impactées
             int rowsAffected = stmt.executeUpdate();

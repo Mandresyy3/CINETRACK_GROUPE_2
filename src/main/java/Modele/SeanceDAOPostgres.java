@@ -6,7 +6,7 @@ import java.util.List;
 import dao.SeanceDAO;
 
 import Connexion.DataBaseConn;
-import View.FenetrePrincipale;
+import util.SessionUtilisateur;
 
 public class SeanceDAOPostgres extends DataBaseConn implements SeanceDAO {
 
@@ -120,7 +120,7 @@ public class SeanceDAOPostgres extends DataBaseConn implements SeanceDAO {
 
         try (Connection conn = getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
-            super.changeUserID(conn , FenetrePrincipale.user_id);   // <-- ajouté
+            super.changeUserID(conn , SessionUtilisateur.getUserId());   // <-- ajouté
 
             ps.setInt(1, s.getIdFilm());
             ps.setInt(2, s.getIdSalle());
@@ -151,7 +151,7 @@ public class SeanceDAOPostgres extends DataBaseConn implements SeanceDAO {
 
     try (Connection conn = getConnection();
          PreparedStatement ps = conn.prepareStatement(sql)) {
-        super.changeUserID(conn , FenetrePrincipale.user_id);   // <-- ajouté
+        super.changeUserID(conn , SessionUtilisateur.getUserId());   // <-- ajouté
 
         ps.setInt(1, s.getIdFilm());
         ps.setInt(2, s.getIdSalle());
@@ -182,7 +182,7 @@ public class SeanceDAOPostgres extends DataBaseConn implements SeanceDAO {
 
         try (Connection conn = getConnection();
                 PreparedStatement ps = conn.prepareStatement(sql)) {
-            super.changeUserID(conn , FenetrePrincipale.user_id);   // <-- ajouté
+            super.changeUserID(conn , SessionUtilisateur.getUserId());   // <-- ajouté
 
             ps.setInt(1, id);
             return ps.executeUpdate() > 0;
@@ -220,8 +220,31 @@ public class SeanceDAOPostgres extends DataBaseConn implements SeanceDAO {
     }
 
     @Override
-    public Seance Meilleurnote() {
-        // TODO Auto-generated method stub
+    public Seance findById(int id) {
+        String sql = "SELECT * FROM seances s " +
+                "JOIN films f ON f.id = s.idfilm " +
+                "WHERE s.id = ?";
+        try (Connection c = getConnection();
+                PreparedStatement ps = c.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                return new Seance(
+                        rs.getInt("id"),
+                        rs.getString("titre"),
+                        rs.getInt("idsalle"),
+                        rs.getString("dateseance"),
+                        rs.getString("heure"),
+                        rs.getInt("placesdispo"));
+            }
+        } catch (Exception e) {
+            System.err.println(e.getLocalizedMessage());
+        }
+        return null;
+    }
+
+    @Override
+    public Seance MeilleureNote() {
         String sql = "SELECT * FROM seances s " +
                 "JOIN films f ON f.id = s.idfilm " +
                 " WHERE f.note = (SELECT MAX(note) FROM films)" +
@@ -231,11 +254,12 @@ public class SeanceDAOPostgres extends DataBaseConn implements SeanceDAO {
             ResultSet rs = ps.executeQuery();
             if (rs.next()) {
                 return new Seance(
-                        rs.getInt("note"),
+                        rs.getInt("id"),
                         rs.getString("titre"),
                         rs.getInt("idsalle"),
                         rs.getString("dateseance"),
-                        rs.getString("heure"));
+                        rs.getString("heure"),
+                        rs.getInt("placesdispo"));
             }
         } catch (Exception e) {
             System.err.println(e.getLocalizedMessage());

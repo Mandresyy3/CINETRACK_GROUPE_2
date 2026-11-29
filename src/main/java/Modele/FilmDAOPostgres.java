@@ -4,8 +4,8 @@ import java.sql.*;
 import dao.FilmDAO;
 import java.util.ArrayList;
 import java.util.List;
-import View.FenetrePrincipale;
 import Connexion.DataBaseConn;
+import util.SessionUtilisateur;
 import exceptions.FilmIntrouvableException;
 import exceptions.NoteInvalideException;
 
@@ -102,7 +102,7 @@ public class FilmDAOPostgres extends DataBaseConn implements FilmDAO {
 
         try (Connection conn = getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
-            super.changeUserID(conn , FenetrePrincipale.user_id);   // <-- ajouté
+            super.changeUserID(conn , SessionUtilisateur.getUserId());   // <-- ajouté
 
                 
 
@@ -133,7 +133,7 @@ public class FilmDAOPostgres extends DataBaseConn implements FilmDAO {
 
         try (Connection conn = getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
-            super.changeUserID(conn , FenetrePrincipale.user_id);   // <-- ajouté
+            super.changeUserID(conn , SessionUtilisateur.getUserId());   // <-- ajouté
 
             stmt.setString(1, film.getTitre());
             stmt.setString(2, film.getGenre());
@@ -166,7 +166,7 @@ public class FilmDAOPostgres extends DataBaseConn implements FilmDAO {
 
         try (Connection conn = getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
-            super.changeUserID(conn , FenetrePrincipale.user_id);   // <-- ajouté
+            super.changeUserID(conn , SessionUtilisateur.getUserId());   // <-- ajouté
 
             stmt.setInt(1, id);
             int lignes = stmt.executeUpdate();

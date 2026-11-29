@@ -1,12 +1,12 @@
 package controller;
 
 import Modele.UserModele;
-import View.FenetrePrincipale;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import service.UserService;
+import util.SessionUtilisateur;
 
 public class ConnexionController {
 
@@ -40,17 +40,16 @@ public class ConnexionController {
         UserModele utilisateur = new UserModele(login, motDePasse, false);
 
         if (userService.verifierIdentifiants(utilisateur)) {
-            // État global hérité de la version Swing : lu par DataBaseConn pour l'audit.
-            // On retient l'utilisateur seulement APRÈS vérification du mot de passe.
-            FenetrePrincipale.user_id = userService.identifiantDe(utilisateur);
-            FenetrePrincipale.isadmin = userService.estAdministrateur(utilisateur);
+            int id = userService.identifiantDe(utilisateur);
+            boolean admin = userService.estAdministrateur(utilisateur);
+            SessionUtilisateur.ouvrirSession(id, admin, login);
+            // L'ID est aussi propagé côté BDD pour les triggers d'audit (via DataBaseConn).
             txtMotDePasse.clear();
             if (onConnexionReussie != null) {
                 onConnexionReussie.run();
             }
         } else {
-            FenetrePrincipale.user_id = 0;
-            FenetrePrincipale.isadmin = false;
+            SessionUtilisateur.fermerSession();
             txtMotDePasse.clear();
             // Un seul message pour tous les cas d'échec (pas d'énumération de comptes)
             lblErreur.setText("Identifiant ou mot de passe invalide.");

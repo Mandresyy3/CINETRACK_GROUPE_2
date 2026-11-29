@@ -18,7 +18,9 @@ public interface SeanceDAO {
 
     boolean delete(int id);
 
+    Seance findById(int id);
+
     Seance prochaineSeance();
 
-    Seance Meilleurnote();
+    Seance MeilleureNote();
 }

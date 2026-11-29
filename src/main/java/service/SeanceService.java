@@ -53,7 +53,7 @@ public class SeanceService {
     }
 
     public Seance meilleureNote() {
-        return seanceDAO.Meilleurnote();
+        return seanceDAO.MeilleureNote();
     }
 
     // Règles métier communes à l'ajout et à la modification

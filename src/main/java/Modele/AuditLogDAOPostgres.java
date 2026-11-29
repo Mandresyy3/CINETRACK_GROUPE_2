@@ -15,10 +15,10 @@ public class AuditLogDAOPostgres extends DataBaseConn implements AuditLogDAO {
     public List<AuditLogModele> getAll() {
 
         String sql = "SELECT a.id, a.table_name, a.record_id, a.action, "
-                   + "a.user_id, u.login, a.old_data, a.new_data, a.created_at "
+                   + "a.user_id, u.login, a.old_data, a.new_data, a.date_action "
                    + "FROM audit_log a "
                    + "LEFT JOIN utilisateur u ON u.id = a.user_id "
-                   + "ORDER BY a.created_at DESC "
+                   + "ORDER BY a.date_action DESC "
                    + "LIMIT 200";
 
         List<AuditLogModele> logs = new ArrayList<>();
@@ -37,7 +37,7 @@ public class AuditLogDAOPostgres extends DataBaseConn implements AuditLogDAO {
                         rs.getString("login"),
                         rs.getString("old_data"),
                         rs.getString("new_data"),
-                        rs.getTimestamp("created_at")));
+                        rs.getTimestamp("date_action")));
             }
 
         } catch (Exception e) {

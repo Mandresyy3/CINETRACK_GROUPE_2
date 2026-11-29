@@ -6,7 +6,7 @@ import Modele.AuditLogDAOPostgres;
 import Modele.AuditLogModele;
 import Modele.UserDAOPostgres;
 import Modele.UserModele;
-import View.FenetrePrincipale;
+import util.SessionUtilisateur;
 
 public class TestAudit {
 
@@ -15,7 +15,7 @@ public class TestAudit {
         AuditLogDAOPostgres auditDAO = new AuditLogDAOPostgres();
 
         // CAS 1 : un utilisateur connecté (admin, id 1) crée puis supprime un compte
-        FenetrePrincipale.user_id = 1;
+        SessionUtilisateur.ouvrirSession(1, true, "admin");
         String login1 = "test_audit_" + (System.currentTimeMillis() % 100000);
 
         System.out.println("=== CAS 1 : utilisateur connecté (id 1) ===");
@@ -39,7 +39,7 @@ public class TestAudit {
                 log != null && log.getOldData() != null && !log.getOldData().contains("motdepasse"));
 
         // CAS 2 : personne de connecté (id 0) : l'écriture doit réussir, user_id doit être NULL
-        FenetrePrincipale.user_id = 0;
+        SessionUtilisateur.fermerSession();
         String login2 = "test_audit_nc_" + (System.currentTimeMillis() % 100000);
 
         System.out.println("\n=== CAS 2 : personne de connecté (id 0) ===");

@@ -26,6 +26,23 @@
     -fx-background-color: #b91c1c;
 }
 
+/* Bouton principal (action principale) */
+.btn-principal {
+    -fx-background-color: #16a34a;
+    -fx-font-weight: bold;
+}
+
+.btn-principal:hover {
+    -fx-background-color: #15803d;
+}
+
+/* Labels d'info (places dispo, montant estimé) */
+.info-label {
+    -fx-font-size: 13px;
+    -fx-text-fill: #374151;
+    -fx-font-weight: 500;
+}
+
 /* Les titres de page */
 .titre {
     -fx-font-size: 22px;

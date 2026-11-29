@@ -1,59 +1,58 @@
 package main;
 
-import javax.swing.SwingUtilities;
 import controller.AccueilController;
-
-import controller.ConnexionController;
-import controller.MainController;
-
-import Controleur.FilmControleur;
-import Modele.FilmDAOPostgres;
-import dao.FilmDAO;
-import service.FilmService;
-import controller.FilmController;
-
-import View.Connexion;
-import View.FenetrePrincipale;
-
-import Controleur.SalleControler;
-import controller.SalleController;
-import Modele.SalleDAOPostgres;
-import dao.SalleDAO;
-import service.SalleService;
-
-import Controleur.SeanceControleur;
-import controller.SeanceController;
-import Modele.SeanceDAOPostgres;
-import service.SeanceService;
-
-import Controleur.UserControleur;
-import Modele.UserDAOPostgres;
-import service.UserService;
-
-import controller.UserController;
-import Modele.AuditLogDAOPostgres;
-import service.AuditLogService;
 import controller.AuditLogController;
+import controller.AvisController;
+import controller.ClientController;
+import controller.ConnexionController;
+import controller.FilmController;
+import controller.MainController;
+import controller.ReservationController;
+import controller.SalleController;
+import controller.SeanceController;
+import controller.TarifController;
+import controller.UserController;
+import dao.AuditLogDAO;
+import dao.AvisDAO;
+import dao.ClientDAO;
+import dao.FilmDAO;
+import dao.ReservationDAO;
+import dao.SalleDAO;
+import dao.SeanceDAO;
+import dao.TarifDAO;
+import dao.UserDAO;
+import service.AuditLogService;
+import service.AvisService;
+import service.ClientService;
+import service.FilmService;
+import service.ReservationService;
+import service.SalleService;
+import service.SeanceService;
+import service.TarifService;
+import service.UserService;
+import Modele.AuditLogDAOPostgres;
+import Modele.AvisDAOPostgres;
+import Modele.ClientDAOPostgres;
+import Modele.FilmDAOPostgres;
+import Modele.ReservationDAOPostgres;
+import Modele.SalleDAOPostgres;
+import Modele.SeanceDAOPostgres;
+import Modele.TarifDAOPostgres;
+import Modele.UserDAOPostgres;
 
+/**
+ * Assemblage unique des dépendances (injection de dépendances manuelle).
+ * Cette classe fabrique les Services et les Contrôleurs JavaFX.
+ * Elle ne contient AUCUNE logique d'interface utilisateur.
+ */
 public class Main {
-    public static void main(String[] args) throws Exception {
-        SwingUtilities.invokeLater(new Runnable() {
 
-        @Override
-        public void run() {
-        new Connexion(() -> new FenetrePrincipale());
-        }
+    // --- Fabriques de Services (reçoivent leur DAO par constructeur) ---
 
-        });
-    }
-    public static FilmControleur filmControleur() {
-        FilmDAO filmDAO = new FilmDAOPostgres();
-        FilmService filmService = new FilmService(filmDAO);
-        return new FilmControleur(filmService);
-    }
     public static FilmService filmService() {
         return new FilmService(new FilmDAOPostgres());
     }
+
     public static SalleService salleService() {
         return new SalleService(new SalleDAOPostgres());
     }
@@ -69,11 +68,34 @@ public class Main {
     public static AuditLogService auditLogService() {
         return new AuditLogService(new AuditLogDAOPostgres());
     }
+
+    // --- Nouveaux services billetterie ---
+    public static ClientService clientService() {
+        return new ClientService(new ClientDAOPostgres());
+    }
+
+    public static TarifService tarifService() {
+        return new TarifService(new TarifDAOPostgres());
+    }
+
+    public static ReservationService reservationService() {
+        return new ReservationService(
+                new ReservationDAOPostgres(),
+                new SeanceDAOPostgres(),
+                new TarifDAOPostgres()
+        );
+    }
+
+    public static AvisService avisService() {
+        return new AvisService(new AvisDAOPostgres(), new FilmDAOPostgres());
+    }
+
     /**
-     * Fabrique les contrôleurs JavaFX avec leur Service (utilisée par FXMLLoader).
+     * Fabrique les contrôleurs JavaFX avec leur Service (utilisée par FXMLLoader via MainApp).
      * Pour chaque nouvel écran, on ajoute une ligne ici.
      */
     public static Object creerControleur(Class<?> type) {
+        // Écrans existants
         if (type == FilmController.class) {
             return new FilmController(filmService());
         }
@@ -98,21 +120,21 @@ public class Main {
         if (type == AccueilController.class) {
             return new AccueilController(seanceService(), salleService());
         }
+
+        // Nouveaux écrans billetterie
+        if (type == ClientController.class) {
+            return new ClientController(clientService());
+        }
+        if (type == TarifController.class) {
+            return new TarifController(tarifService());
+        }
+        if (type == ReservationController.class) {
+            return new ReservationController(reservationService(), clientService(), seanceService(), tarifService());
+        }
+        if (type == AvisController.class) {
+            return new AvisController(avisService(), filmService(), clientService());
+        }
+
         throw new IllegalArgumentException("Contrôleur inconnu : " + type);
-    }
-    public static SalleControler salleControleur() {
-        SalleDAO salleDAO = new SalleDAOPostgres();
-        SalleService salleService = new SalleService(salleDAO);
-        return new SalleControler(salleService);
-    }
-    public static SeanceControleur seanceControleur() {
-        SeanceService seanceService = new SeanceService(new SeanceDAOPostgres());
-        FilmService filmService = new FilmService(new FilmDAOPostgres());
-        SalleService salleService = new SalleService(new SalleDAOPostgres());
-        return new SeanceControleur(seanceService, filmService, salleService);
-    }
-    public static UserControleur userControleur() {
-        UserService userService = new UserService(new UserDAOPostgres());
-        return new UserControleur(userService);
     }
 }

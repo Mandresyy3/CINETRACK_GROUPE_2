@@ -4,7 +4,7 @@ Application de gestion de cinéma (films, salles, séances, utilisateurs) en **J
 Projet fil rouge du BTS SIO SLAM, MCCI Business School.
 
 Architecture : **FXML → contrôleur JavaFX → Service → DAO (interface) → DAO PostgreSQL**, avec une
-**injection de dépendances** par constructeur (voir la section 4).
+**injection de dépendances** par constructeur.
 
 ---
 
@@ -66,7 +66,6 @@ Chaque membre de l'équipe a son propre `.env`.
 
 > On lance **`Launcher`** et non `MainApp` : `Launcher` n'hérite pas de `Application`, ce qui évite l'erreur
 > « JavaFX runtime components are missing ». L'avertissement « Unsupported JavaFX configuration » dans la console est normal.
-> `Main` est l'ancien point d'entrée Swing : il n'est plus utilisé pour lancer l'application.
 
 ### Connexion
 
@@ -103,8 +102,7 @@ CINETRACK_GROUPE_2/
 │   ├── Modele/                Classes métier (Film, Salle, Seance, ...) et implémentations DAO (XxxDAOPostgres)
 │   ├── Connexion/             DataBaseConn : connexion JDBC et utilisateur courant pour l'audit
 │   ├── exceptions/            Exceptions métier (MetierException, AccesDonneesException, ...)
-│   ├── util/                  Outils (HashUtil, EnvLoader)
-│   ├── Controleur/, View/     Ancienne interface Swing (conservée, non utilisée au démarrage)
+│   └── util/                  Outils (HashUtil, EnvLoader, SessionUtilisateur)
 ├── src/main/resources/
 │   ├── views/                 Écrans FXML (un fichier par écran, plus main-view.fxml qui les réunit en onglets)
 │   └── css/style.css          Feuille de style de toute l'application
@@ -246,6 +244,7 @@ Fichiers qui ne doivent **jamais** être envoyés : `.env`, `.idea/`, `target/`.
 - [x] Injection de dépendances (assemblage dans `Main`)
 - [x] Contrôleurs JavaFX et FXML (connexion, accueil, films, salles, séances, utilisateurs, historique)
 - [x] CSS
+- [x] **Migration complète Swing → JavaFX** (suppression de `View/`, `Controleur/`, ancien `Main.java`)
 
 Étape 3 (échéance du 24/11/2026) : CRUD films et salles (fait), recherche multicritère (à compléter sur l'écran des films),
 validation des données et gestion des exceptions (en partie faits).
@@ -256,7 +255,5 @@ validation des données et gestion des exceptions (en partie faits).
 
 - Les droits sont limités à deux rôles (administrateur ou non) : un compte non administrateur peut encore modifier les films et les séances. Les rôles administrateur et caissier avec droits distincts sont prévus à l'étape 6.
 - Les mots de passe sont hachés en **SHA-256 sans sel** : à remplacer par bcrypt (étape 6).
-- Le contrôleur de connexion retient l'utilisateur dans des champs statiques de l'ancienne classe Swing `View.FenetrePrincipale` (lus par `DataBaseConn` pour l'audit) : à remplacer par une classe de session dédiée.
-- L'ancienne interface Swing (`View/`, `Controleur/`) est conservée mais n'est plus utilisée.
 - L'application se connecte avec le compte `postgres` (tous les droits) : prévoir un compte applicatif aux droits minimaux.
 - Aucun test automatisé JUnit pour l'instant.

@@ -33,6 +33,30 @@
                 <fx:include source="seance-view.fxml"/>
             </content>
         </Tab>
+        <Tab>
+            <graphic><Label text="Clients" styleClass="onglet"/></graphic>
+            <content>
+                <fx:include source="client-view.fxml"/>
+            </content>
+        </Tab>
+        <Tab>
+            <graphic><Label text="Tarifs" styleClass="onglet"/></graphic>
+            <content>
+                <fx:include source="tarif-view.fxml"/>
+            </content>
+        </Tab>
+        <Tab>
+            <graphic><Label text="Réservations" styleClass="onglet"/></graphic>
+            <content>
+                <fx:include source="reservation-view.fxml"/>
+            </content>
+        </Tab>
+        <Tab>
+            <graphic><Label text="Avis" styleClass="onglet"/></graphic>
+            <content>
+                <fx:include source="avis-view.fxml"/>
+            </content>
+        </Tab>
         <Tab fx:id="tabUtilisateurs">
             <graphic><Label text="Utilisateurs" styleClass="onglet"/></graphic>
             <content>

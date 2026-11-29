@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import dao.SalleDAO;
 import Connexion.DataBaseConn;
-import View.FenetrePrincipale;
+import util.SessionUtilisateur;
 
 public class SalleDAOPostgres extends DataBaseConn implements SalleDAO {
 
@@ -47,7 +47,7 @@ public class SalleDAOPostgres extends DataBaseConn implements SalleDAO {
 
         try (Connection conn = getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
-            super.changeUserID(conn , FenetrePrincipale.user_id);   // <-- ajouté
+            super.changeUserID(conn , SessionUtilisateur.getUserId());   // <-- ajouté
 
             ps.setString(1, salle.getNom());
             ps.setInt(2, salle.getCapacite());
@@ -70,7 +70,7 @@ public class SalleDAOPostgres extends DataBaseConn implements SalleDAO {
 
         try (Connection conn = getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
-            super.changeUserID(conn , FenetrePrincipale.user_id);   // <-- ajouté
+            super.changeUserID(conn , SessionUtilisateur.getUserId());   // <-- ajouté
 
             ps.setString(1, salle.getNom());
             ps.setInt(2, salle.getCapacite());
@@ -95,7 +95,7 @@ public class SalleDAOPostgres extends DataBaseConn implements SalleDAO {
 
         try (Connection conn = getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
-            super.changeUserID(conn , FenetrePrincipale.user_id);   // <-- ajouté
+            super.changeUserID(conn , SessionUtilisateur.getUserId());   // <-- ajouté
 
             ps.setInt(1, id);
             return ps.executeUpdate() > 0;
