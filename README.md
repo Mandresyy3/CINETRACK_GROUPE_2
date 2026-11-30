@@ -102,7 +102,7 @@ CINETRACK_GROUPE_2/
 │   ├── Modele/                Classes métier (Film, Salle, Seance, ...) et implémentations DAO (XxxDAOPostgres)
 │   ├── Connexion/             DataBaseConn : connexion JDBC et utilisateur courant pour l'audit
 │   ├── exceptions/            Exceptions métier (MetierException, AccesDonneesException, ...)
-│   └── util/                  Outils (HashUtil, EnvLoader, SessionUtilisateur)
+│   └── util/                  Outils (EnvLoader, SessionUtilisateur)
 ├── src/main/resources/
 │   ├── views/                 Écrans FXML (un fichier par écran, plus main-view.fxml qui les réunit en onglets)
 │   └── css/style.css          Feuille de style de toute l'application
@@ -254,6 +254,6 @@ validation des données et gestion des exceptions (en partie faits).
 ## 10. Limites connues (à traiter)
 
 - Les droits sont limités à deux rôles (administrateur ou non) : un compte non administrateur peut encore modifier les films et les séances. Les rôles administrateur et caissier avec droits distincts sont prévus à l'étape 6.
-- Les mots de passe sont hachés en **SHA-256 sans sel** : à remplacer par bcrypt (étape 6).
+- Les mots de passe sont stockés en clair pour le moment : à remplacer par un hachage bcrypt (étape 6).
 - L'application se connecte avec le compte `postgres` (tous les droits) : prévoir un compte applicatif aux droits minimaux.
 - Aucun test automatisé JUnit pour l'instant.

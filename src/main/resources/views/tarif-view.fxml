@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.TarifController"
+      spacing="10" prefWidth="760" prefHeight="520">
+
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+
+    <Label text="CineTrack — Gestion des tarifs" styleClass="titre"/>
+
+    <GridPane hgap="10" vgap="10">
+        <Label text="Code" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+        <TextField fx:id="txtCode" GridPane.columnIndex="1" GridPane.rowIndex="0" promptText="PLEIN, REDUIT, ETUDIANT, ABONNE"/>
+        <Label text="Libellé" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+        <TextField fx:id="txtLibelle" GridPane.columnIndex="3" GridPane.rowIndex="0" promptText="Plein tarif, Tarif réduit..."/>
+
+        <Label text="Prix unitaire (€)" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+        <TextField fx:id="txtPrix" GridPane.columnIndex="1" GridPane.rowIndex="1" promptText="Ex: 12.00"/>
+
+        <CheckBox fx:id="chkActif" text="Actif" GridPane.columnIndex="2" GridPane.rowIndex="1" GridPane.columnSpan="2" selected="true"/>
+    </GridPane>
+
+    <HBox spacing="10">
+        <Button text="Ajouter" onAction="#onAjouter"/>
+        <Button text="Modifier" onAction="#onModifier"/>
+        <Button text="Supprimer" onAction="#onSupprimer" styleClass="btn-supprimer"/>
+        <Button text="Actualiser" onAction="#onActualiser"/>
+        <Button text="Vider" onAction="#onVider"/>
+    </HBox>
+
+    <TableView fx:id="tableTarifs" prefHeight="300" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="colCode" text="Code" prefWidth="120"/>
+            <TableColumn fx:id="colLibelle" text="Libellé" prefWidth="200"/>
+            <TableColumn fx:id="colPrix" text="Prix (€)" prefWidth="100"/>
+            <TableColumn fx:id="colActif" text="Actif" prefWidth="80"/>
+        </columns>
+    </TableView>
+
+    <Label fx:id="lblMessage"/>
+</VBox>
