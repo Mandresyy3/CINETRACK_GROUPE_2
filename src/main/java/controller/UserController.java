@@ -7,7 +7,6 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
-import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TableColumn;
@@ -20,7 +19,7 @@ public class UserController {
 
     @FXML private TextField txtLogin;
     @FXML private PasswordField txtMotDePasse;
-    @FXML private CheckBox chkAdmin;
+
 
     @FXML private TableView<UserModele> tableUtilisateurs;
     @FXML private TableColumn<UserModele, Integer> colId;

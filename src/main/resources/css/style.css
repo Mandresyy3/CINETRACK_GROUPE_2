@@ -1,91 +1,470 @@
-/* Réglages valables pour toute l'application */
+/* ==========================================================================
+   CineTrack : thème moderne aux couleurs du logo (bleu nuit, crème)
+   Toutes les couleurs sont définies une seule fois dans .root puis réutilisées.
+   Pour changer l'identité visuelle, modifier uniquement le bloc .root.
+   ========================================================================== */
+
 .root {
+    /* --- Palette (tirée du logo : bleu nuit et crème) --- */
+    -c-fond: #f8f3f0;              /* crème du logo : fond de l'application */
+    -c-surface: #ffffff;           /* cartes, champs, tableaux */
+    -c-bordure: #e9e1db;
+    -c-texte: #1b2433;
+    -c-texte-doux: #6f7787;
+    -c-primaire: #0f2a4e;          /* bleu nuit du logo */
+    -c-primaire-fonce: #0a1f3b;
+    -c-primaire-clair: #1d4079;    /* survol */
+    -c-primaire-pale: #e6ecf6;
+    -c-focus: #3b6cb7;             /* contour des champs actifs */
+    -c-danger: #e11d48;
+    -c-danger-pale: #fff1f3;
+    -c-succes: #059669;
+    -c-accent: #c8861d;            /* ambre : titres de cartes */
+    -c-barre: #0f2a4e;             /* barre latérale */
+    -c-barre-survol: #1d4079;
+    -c-barre-actif: #050d1c;       /* pastille de l'écran affiché */
+    -c-barre-texte: #c9d6ee;
+
+    /* --- Réglages JavaFX --- */
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
     -fx-font-size: 14px;
-    -fx-accent: #2563eb;          /* ligne sélectionnée des tableaux */
-    -fx-focus-color: #2563eb;     /* contour du champ actif */
+    -fx-background-color: -c-fond;
+    -fx-text-background-color: -c-texte;
+    -fx-accent: -c-primaire;
+    -fx-focus-color: -c-focus;
+    -fx-faint-focus-color: transparent;
 }
 
-/* Les boutons */
-.button {
-    -fx-background-color: #2563eb;
-    -fx-text-fill: white;
+/* --------------------------------------------------------------------------
+   Titres et textes
+   -------------------------------------------------------------------------- */
+.titre {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -c-primaire;
+}
+
+.info-label {
+    -fx-background-color: -c-primaire-pale;
     -fx-background-radius: 4;
+    -fx-padding: 5 10 5 10;
+    -fx-font-size: 13px;
+    -fx-text-fill: -c-primaire-fonce;
+}
+
+#lblMessage {
+    -fx-text-fill: -c-succes;
+    -fx-font-weight: 600;
+}
+
+#lblErreur {
+    -fx-text-fill: -c-danger;
+    -fx-font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   Cartes
+   -------------------------------------------------------------------------- */
+.carte {
+    -fx-background-color: -c-surface;
+    -fx-background-radius: 6;
+    -fx-border-color: -c-bordure;
+    -fx-border-radius: 6;
+}
+
+.carte-titre {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -c-accent;
+}
+
+.carte-film {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -c-primaire;
+}
+
+/* --------------------------------------------------------------------------
+   Boutons : secondaire par défaut, principal (bleu nuit), danger (rouge doux)
+   -------------------------------------------------------------------------- */
+.button {
+    -fx-background-color: -c-surface;
+    -fx-background-insets: 0;
+    -fx-background-radius: 5;
+    -fx-border-color: -c-bordure;
+    -fx-border-radius: 5;
+    -fx-padding: 8 18 8 18;
+    -fx-text-fill: -c-texte;
+    -fx-font-weight: 600;
     -fx-cursor: hand;
 }
 
 .button:hover {
-    -fx-background-color: #1d4ed8;
+    -fx-background-color: #fbf8f6;
+    -fx-border-color: #d8cfc8;
 }
 
-/* Le bouton Supprimer, en rouge */
-.btn-supprimer {
-    -fx-background-color: #dc2626;
+.button:pressed {
+    -fx-background-color: #f1ebe6;
 }
 
-.btn-supprimer:hover {
-    -fx-background-color: #b91c1c;
+.button:disabled {
+    -fx-opacity: 0.5;
 }
 
-/* Bouton principal (action principale) */
 .btn-principal {
-    -fx-background-color: #16a34a;
-    -fx-font-weight: bold;
+    -fx-background-color: -c-primaire;
+    -fx-border-color: -c-primaire;
+    -fx-text-fill: white;
 }
 
 .btn-principal:hover {
-    -fx-background-color: #15803d;
+    -fx-background-color: -c-primaire-clair;
+    -fx-border-color: -c-primaire-clair;
 }
 
-/* Labels d'info (places dispo, montant estimé) */
-.info-label {
-    -fx-font-size: 13px;
-    -fx-text-fill: #374151;
-    -fx-font-weight: 500;
+.btn-principal:pressed {
+    -fx-background-color: -c-primaire-fonce;
 }
 
-/* Les titres de page */
-.titre {
-    -fx-font-size: 22px;
+.btn-supprimer {
+    -fx-background-color: -c-danger-pale;
+    -fx-border-color: #fecdd6;
+    -fx-text-fill: -c-danger;
+}
+
+.btn-supprimer:hover {
+    -fx-background-color: -c-danger;
+    -fx-border-color: -c-danger;
+    -fx-text-fill: white;
+}
+
+.btn-supprimer:pressed {
+    -fx-background-color: #be123c;
+}
+
+/* --------------------------------------------------------------------------
+   Champs de saisie
+   -------------------------------------------------------------------------- */
+.text-field,
+.password-field {
+    -fx-background-color: -c-surface;
+    -fx-background-insets: 0;
+    -fx-background-radius: 5;
+    -fx-border-color: -c-bordure;
+    -fx-border-radius: 5;
+    -fx-padding: 8 12 8 12;
+    -fx-prompt-text-fill: #9ca3af;
+}
+
+.text-field:focused,
+.password-field:focused {
+    -fx-border-color: -c-focus;
+}
+
+.text-area {
+    -fx-background-color: -c-surface;
+    -fx-background-insets: 0;
+    -fx-background-radius: 5;
+    -fx-border-color: -c-bordure;
+    -fx-border-radius: 5;
+    -fx-padding: 1;
+}
+
+.text-area .content {
+    -fx-background-color: -c-surface;
+    -fx-background-radius: 5;
+}
+
+.text-area:focused {
+    -fx-border-color: -c-focus;
+}
+
+/* Listes déroulantes et sélecteurs de date */
+.combo-box-base {
+    -fx-background-color: -c-surface;
+    -fx-background-insets: 0;
+    -fx-background-radius: 5;
+    -fx-border-color: -c-bordure;
+    -fx-border-radius: 5;
+}
+
+.combo-box-base:focused {
+    -fx-border-color: -c-focus;
+}
+
+.combo-box-base > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 0 5 5 0;
+}
+
+/* Le champ texte interne ne doit pas avoir sa propre bordure */
+.combo-box-base > .text-field {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-effect: null;
+}
+
+.combo-box-base > .list-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 8 12 8 12;
+}
+
+.combo-box-popup > .list-view {
+    -fx-background-color: -c-surface;
+    -fx-background-radius: 5;
+    -fx-border-color: -c-bordure;
+    -fx-border-radius: 5;
+}
+
+.combo-box-popup .list-cell {
+    -fx-padding: 8 12 8 12;
+}
+
+.combo-box-popup .list-cell:filled:hover {
+    -fx-background-color: -c-primaire-pale;
+    -fx-text-fill: -c-texte;
+}
+
+.combo-box-popup .list-cell:filled:selected {
+    -fx-background-color: -c-primaire;
+    -fx-text-fill: white;
+}
+
+/* Spinner (nombre de places, note) */
+.spinner {
+    -fx-background-color: -c-surface;
+    -fx-background-insets: 0;
+    -fx-background-radius: 5;
+    -fx-border-color: -c-bordure;
+    -fx-border-radius: 5;
+}
+
+.spinner > .text-field {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-effect: null;
+}
+
+.spinner > .increment-arrow-button,
+.spinner > .decrement-arrow-button {
+    -fx-background-color: #f4efeb;
+    -fx-background-insets: 0;
+}
+
+.spinner > .increment-arrow-button:hover,
+.spinner > .decrement-arrow-button:hover {
+    -fx-background-color: -c-primaire-pale;
+}
+
+/* --------------------------------------------------------------------------
+   Tableaux
+   -------------------------------------------------------------------------- */
+.table-view {
+    -fx-background-color: -c-surface;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+    -fx-border-color: -c-bordure;
+    -fx-border-radius: 6;
+    -fx-padding: 1;
+    /* Pas de rayures : lignes toutes blanches, séparées par un filet */
+    -fx-control-inner-background: -c-surface;
+    -fx-control-inner-background-alt: -c-surface;
+    -fx-selection-bar: #dfe7f5;
+    -fx-selection-bar-non-focused: #e8eef8;
+    -fx-selection-bar-text: -c-texte;
+    -fx-table-cell-border-color: transparent;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #fbf8f6;
+    -fx-background-radius: 6 6 0 0;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-size: 42px;
+    -fx-border-color: transparent transparent -c-bordure transparent;
+}
+
+.table-view .column-header .label {
+    -fx-font-size: 12px;
     -fx-font-weight: bold;
-    -fx-text-fill: #1e3a8a;
+    -fx-text-fill: -c-texte-doux;
+    -fx-alignment: CENTER-LEFT;
+    -fx-padding: 0 0 0 6;
 }
 
-/* Les cartes de l'accueil */
-.carte {
-    -fx-background-color: white;
-    -fx-background-radius: 10;
-    -fx-border-color: #dbe3f3;
-    -fx-border-radius: 10;
-    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.12), 8, 0, 0, 2);
+.table-view .filler {
+    -fx-background-color: transparent;
 }
 
-.carte-titre {
+.table-row-cell {
+    -fx-background-color: -c-surface;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent transparent #f1ebe6 transparent;
+    -fx-cell-size: 40px;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: #faf7f5;
+}
+
+.table-row-cell:filled:selected {
+    -fx-background-color: #dfe7f5;
+}
+
+.table-cell {
+    -fx-padding: 0 12 0 12;
+    -fx-alignment: CENTER-LEFT;
+    -fx-text-fill: -c-texte;
+}
+
+.table-row-cell:filled:selected .table-cell {
+    -fx-text-fill: #0f2a4e;
+}
+
+.table-view .placeholder .label {
+    -fx-text-fill: -c-texte-doux;
+}
+
+/* --------------------------------------------------------------------------
+   Barre de défilement fine
+   -------------------------------------------------------------------------- */
+.scroll-bar {
+    -fx-background-color: transparent;
+    -fx-padding: 2;
+}
+
+.scroll-bar > .track {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.scroll-bar > .thumb {
+    -fx-background-color: #cbd2e1;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+}
+
+.scroll-bar > .thumb:hover {
+    -fx-background-color: #a9b3c9;
+}
+
+.scroll-bar > .increment-button,
+.scroll-bar > .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+    -fx-padding: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Barre latérale (navigation)
+   -------------------------------------------------------------------------- */
+.sidebar {
+    -fx-background-color: -c-barre;
+    -fx-background-radius: 12;
+    -fx-padding: 12;
+}
+
+/* Bandeau du logo : même crème que l'image, le logo s'y fond */
+.sidebar-logo {
+    -fx-background-color: -c-fond;
+    -fx-background-radius: 6;
+    -fx-padding: 6;
+}
+
+.nav-scroll {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.nav-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.nav-scroll .scroll-bar > .thumb {
+    -fx-background-color: #3a5a8c;
+}
+
+/* Un bouton par écran (texte seul, aligné à gauche) */
+.nav-item {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-color: transparent;
+    -fx-padding: 10 14 10 14;
+    -fx-alignment: CENTER-LEFT;
+    -fx-font-size: 14px;
+    -fx-text-fill: -c-barre-texte;
+    -fx-cursor: hand;
+}
+
+.nav-item:hover {
+    -fx-background-color: -c-barre-survol;
+    -fx-text-fill: white;
+}
+
+.nav-item:selected {
+    -fx-background-color: -c-barre-actif;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+/* Pied de la barre : utilisateur connecté */
+.sidebar-pied {
+    -fx-background-color: transparent;
+    -fx-border-color: #2a4a7c transparent transparent transparent;
+    -fx-background-radius: 6;
+    -fx-padding: 12 4 2 4;
+}
+
+.sidebar-user {
     -fx-font-size: 14px;
     -fx-font-weight: bold;
-    -fx-text-fill: #d97706;
+    -fx-text-fill: white;
 }
 
-.carte-film {
+.sidebar-role {
+    -fx-font-size: 12px;
+    -fx-text-fill: #9fb3d6;
+}
+
+.sidebar .btn-deconnexion {
+    -fx-background-color: transparent;
+    -fx-border-color: #3a5a8c;
+    -fx-text-fill: -c-barre-texte;
+    -fx-font-size: 12.5px;
+    -fx-padding: 6 10 6 10;
+}
+
+.sidebar .btn-deconnexion:hover {
+    -fx-background-color: -c-barre-survol;
+    -fx-border-color: -c-barre-survol;
+    -fx-text-fill: white;
+}
+
+/* --------------------------------------------------------------------------
+   Écran de connexion
+   -------------------------------------------------------------------------- */
+.login {
+    -fx-background-color: -c-fond;
+}
+
+.login-carte {
+    -fx-background-color: -c-surface;
+    -fx-background-radius: 6;
+}
+
+.login-carte .titre {
     -fx-font-size: 22px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #111827;
 }
 
-/* En-têtes des tableaux en gras */
-.table-view .column-header .label {
-    -fx-font-weight: bold;
-}
-
-/* Messages sous les tableaux et erreur de connexion (sélection par fx:id) */
-#lblMessage {
-    -fx-text-fill: #15803d;
-}
-
-#lblErreur {
-    -fx-text-fill: #dc2626;
-}
-/* Les noms d'onglets (texte placé dans un Label) */
-.onglet {
-    -fx-font-size: 16px;
-    -fx-font-weight: bold;
+.login-carte .button {
+    -fx-pref-width: 260;
 }

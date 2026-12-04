@@ -4,18 +4,26 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 
 import controller.ConnexionController;
+import controller.MainController;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
 public class MainApp extends Application {
 
     private static final String FEUILLE_DE_STYLE = "/css/style.css";
+    private static final String ICONE = "/images/icon.png";
 
     @Override
     public void start(Stage stage) throws IOException {
+        // Icône de la fenêtre (le logo CineTrack)
+        var icone = MainApp.class.getResourceAsStream(ICONE);
+        if (icone != null) {
+            stage.getIcons().add(new Image(icone));
+        }
         afficherConnexion(stage);
     }
 
@@ -34,10 +42,25 @@ public class MainApp extends Application {
         stage.show();
     }
 
-    /** Fenêtre principale à onglets, affichée après la connexion. */
+    /** Fenêtre principale (barre latérale + écrans), affichée après la connexion. */
     private void afficherApplication(Stage stage) {
         try {
-            Parent racine = chargeur("/views/main-view.fxml").load();
+            FXMLLoader loader = chargeur("/views/main-view.fxml");
+            Parent racine = loader.load();
+
+            // Le bouton « Déconnexion » de la barre latérale ramène à l'écran de connexion
+            MainController controleur = loader.getController();
+            controleur.setOnDeconnexion(() -> {
+                try {
+                    stage.setMaximized(false);
+                    afficherConnexion(stage);
+                    stage.sizeToScene();
+                    stage.centerOnScreen();
+                } catch (IOException e) {
+                    throw new UncheckedIOException(e);
+                }
+            });
+
             stage.setTitle("CineTrack");
             stage.setScene(creerScene(racine));
             stage.setMaximized(true);

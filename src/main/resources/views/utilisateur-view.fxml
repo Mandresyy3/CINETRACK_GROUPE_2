@@ -2,7 +2,6 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TableColumn?>
@@ -28,11 +27,9 @@
         <Label text="Mot de passe" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
         <PasswordField fx:id="txtMotDePasse" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
 
-        <CheckBox fx:id="chkAdmin" text="Administrateur (pour Modifier)"
-                  GridPane.columnIndex="1" GridPane.rowIndex="1" GridPane.columnSpan="3"/>
     </GridPane>
 
-    <Label text="L'ajout crée toujours un compte non administrateur."/>
+    <Label text="Seuls les comptes caissier peuvent être créés et modifiés."/>
 
     <HBox spacing="10">
         <Button text="Ajouter" onAction="#onAjouter"/>
