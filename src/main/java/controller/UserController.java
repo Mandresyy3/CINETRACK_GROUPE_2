@@ -50,7 +50,6 @@ public class UserController {
                 (observable, ancien, utilisateur) -> {
                     if (utilisateur != null) {
                         txtLogin.setText(utilisateur.getUserName());
-                        chkAdmin.setSelected(Boolean.TRUE.equals(utilisateur.isAdmin()));
                         txtMotDePasse.clear();
                     }
                 });
@@ -95,6 +94,10 @@ public class UserController {
             afficherErreur("Choisissez d'abord un utilisateur dans le tableau.");
             return;
         }
+        if (Boolean.TRUE.equals(selection.isAdmin())) {
+            afficherErreur("Les comptes administrateur ne peuvent pas être modifiés ici.");
+            return;
+        }
         String login = txtLogin.getText().trim();
         if (login.isEmpty()) {
             afficherErreur("Le login est obligatoire.");
@@ -103,7 +106,7 @@ public class UserController {
         try {
             // Le mot de passe n'est pas modifié ici (null) : seuls le login et le rôle changent
             userService.modifierUtilisateur(
-                    new UserModele(login, null, chkAdmin.isSelected(), selection.getId()));
+                    new UserModele(login, null, false, selection.getId()));
             chargerUtilisateurs();
             viderFormulaire();
             lblMessage.setText("Compte modifié : " + login);
@@ -117,6 +120,10 @@ public class UserController {
         UserModele selection = tableUtilisateurs.getSelectionModel().getSelectedItem();
         if (selection == null) {
             afficherErreur("Choisissez d'abord un utilisateur dans le tableau.");
+            return;
+        }
+        if (Boolean.TRUE.equals(selection.isAdmin())) {
+            afficherErreur("Les comptes administrateur ne peuvent pas être supprimés ici.");
             return;
         }
         Alert confirmation = new Alert(Alert.AlertType.CONFIRMATION);
@@ -140,7 +147,6 @@ public class UserController {
     private void viderFormulaire() {
         txtLogin.clear();
         txtMotDePasse.clear();
-        chkAdmin.setSelected(false);
         tableUtilisateurs.getSelectionModel().clearSelection();
     }
 

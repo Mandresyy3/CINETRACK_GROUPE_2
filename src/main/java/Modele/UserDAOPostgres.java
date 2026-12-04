@@ -97,7 +97,7 @@ public class UserDAOPostgres extends DataBaseConn implements UserDAO {
 
     @Override
     public boolean suprimer(String userName) {
-        String sql = "DELETE FROM utilisateur WHERE login = ?";
+        String sql = "DELETE FROM utilisateur WHERE login = ? AND admin = false";
 
         try (Connection c = getConnection();
                 PreparedStatement pstmt = c.prepareStatement(sql)) {
@@ -130,17 +130,16 @@ public class UserDAOPostgres extends DataBaseConn implements UserDAO {
         }
         return false;
     }
-
+    
     @Override
     public boolean update(UserModele user) {
 
-        String sql = "UPDATE utilisateur SET login = ?, admin = ? WHERE id = ?";
+        String sql = "UPDATE utilisateur SET login = ? WHERE id = ? AND admin = false";
 
         try (Connection c = getConnection();
-                PreparedStatement stmt = c.prepareStatement(sql)) {
+             PreparedStatement stmt = c.prepareStatement(sql)) {
             stmt.setString(1, user.getUserName());
-            stmt.setBoolean(2, user.isAdmin());
-            stmt.setInt(3, user.getId());
+            stmt.setInt(2, user.getId());
             super.changeUserID(c , SessionUtilisateur.getUserId());   // <-- ajouté
 
             // executeUpdate() renvoie le nombre de lignes impactées
