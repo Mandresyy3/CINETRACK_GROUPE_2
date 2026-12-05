@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.StatistiquesController"
+      spacing="10" prefWidth="760" prefHeight="560">
+
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+
+    <Label text="CineTrack — Statistiques d'exploitation" styleClass="titre"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Du"/>
+        <DatePicker fx:id="dateDebut"/>
+        <Label text="au"/>
+        <DatePicker fx:id="dateFin"/>
+        <Button text="Afficher" onAction="#onActualiser"/>
+    </HBox>
+    <Label text="Films et chiffre d'affaires : date de la réservation. Taux d'occupation : date de la séance. Seules les réservations confirmées comptent."
+           styleClass="info-label" wrapText="true"/>
+
+    <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+        <tabs>
+            <Tab text="Films les plus réservés">
+                <content>
+                    <VBox spacing="10">
+                        <padding><Insets top="10" right="0" bottom="0" left="0"/></padding>
+                        <TableView fx:id="tableFilms" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colFilmTitre" text="Film" prefWidth="380"/>
+                                <TableColumn fx:id="colFilmReservations" text="Réservations" prefWidth="130"/>
+                                <TableColumn fx:id="colFilmPlaces" text="Places réservées" prefWidth="150"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </content>
+            </Tab>
+
+            <Tab text="Taux d'occupation">
+                <content>
+                    <VBox spacing="10">
+                        <padding><Insets top="10" right="0" bottom="0" left="0"/></padding>
+                        <Label text="Par salle (places proposées sur la période)" styleClass="carte-titre"/>
+                        <TableView fx:id="tableSalles" prefHeight="190" minHeight="190">
+                            <columns>
+                                <TableColumn fx:id="colSalleLibelle" text="Salle" prefWidth="260"/>
+                                <TableColumn fx:id="colSalleCapacite" text="Places proposées" prefWidth="140"/>
+                                <TableColumn fx:id="colSalleVendues" text="Places vendues" prefWidth="130"/>
+                                <TableColumn fx:id="colSalleTaux" text="Taux" prefWidth="100"/>
+                            </columns>
+                        </TableView>
+                        <Label text="Par séance" styleClass="carte-titre"/>
+                        <TableView fx:id="tableSeances" minHeight="150" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colSeanceLibelle" text="Séance" prefWidth="380"/>
+                                <TableColumn fx:id="colSeanceCapacite" text="Capacité" prefWidth="90"/>
+                                <TableColumn fx:id="colSeanceVendues" text="Places vendues" prefWidth="130"/>
+                                <TableColumn fx:id="colSeanceTaux" text="Taux" prefWidth="100"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </content>
+            </Tab>
+
+            <Tab text="Chiffre d'affaires">
+                <content>
+                    <VBox spacing="10">
+                        <padding><Insets top="10" right="0" bottom="0" left="0"/></padding>
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="Regrouper par"/>
+                            <ComboBox fx:id="comboGranularite" prefWidth="130"/>
+                        </HBox>
+                        <TableView fx:id="tableCA" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colCAPeriode" text="Période" prefWidth="240"/>
+                                <TableColumn fx:id="colCAReservations" text="Réservations" prefWidth="130"/>
+                                <TableColumn fx:id="colCAPlaces" text="Places vendues" prefWidth="130"/>
+                                <TableColumn fx:id="colCAMontant" text="Chiffre d'affaires" prefWidth="150"/>
+                            </columns>
+                        </TableView>
+                        <Label fx:id="lblTotalCA" styleClass="info-label"/>
+                    </VBox>
+                </content>
+            </Tab>
+        </tabs>
+    </TabPane>
+
+    <Label fx:id="lblMessage"/>
+    <Label fx:id="lblErreur"/>
+</VBox>

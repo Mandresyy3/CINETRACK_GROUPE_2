@@ -25,8 +25,8 @@ public class UserDAOPostgres extends DataBaseConn implements UserDAO {
 
         List<UserModele> users = new ArrayList<>();
 
-        try (Connection c = getConnection(); 
-                PreparedStatement stmt = c.prepareStatement(sql)) {
+        try (Connection c = getConnection();
+             PreparedStatement stmt = c.prepareStatement(sql)) {
 
             ResultSet rs = stmt.executeQuery();
 
@@ -35,6 +35,7 @@ public class UserDAOPostgres extends DataBaseConn implements UserDAO {
                         rs.getString("login"),
                         "",
                         rs.getBoolean("admin"),
+                        rs.getBoolean("gestionnaire"),
                         rs.getInt("id")));
             }
 
@@ -49,16 +50,17 @@ public class UserDAOPostgres extends DataBaseConn implements UserDAO {
     @Override
     public boolean ajouter(UserModele user) {
 
-        String sql = "INSERT INTO utilisateur (login,motdepasse,admin) VALUES (?,?,?)";
+        String sql = "INSERT INTO utilisateur (login,motdepasse,admin,gestionnaire) VALUES (?,?,?,?)";
 
         try (Connection c = getConnection();
-                PreparedStatement stmt = c.prepareStatement(sql)) {
+             PreparedStatement stmt = c.prepareStatement(sql)) {
             super.changeUserID(c, SessionUtilisateur.getUserId());
 
             // Mot de passe en clair (sans hachage)
             stmt.setString(1, user.getUserName());
             stmt.setString(2, user.getMp());
             stmt.setBoolean(3, user.isAdmin());
+            stmt.setBoolean(4, user.isGestionnaire());
             return stmt.executeUpdate() > 0;
         } catch (SQLException sqle) {
             if ("23505".equals(sqle.getSQLState())) {
@@ -77,7 +79,7 @@ public class UserDAOPostgres extends DataBaseConn implements UserDAO {
         String sql = "SELECT motdepasse FROM utilisateur WHERE login = ?";
 
         try (Connection c = getConnection();
-                PreparedStatement stmt = c.prepareStatement(sql)) {
+             PreparedStatement stmt = c.prepareStatement(sql)) {
 
             stmt.setString(1, user.getUserName());
 
@@ -100,7 +102,7 @@ public class UserDAOPostgres extends DataBaseConn implements UserDAO {
         String sql = "DELETE FROM utilisateur WHERE login = ? AND admin = false";
 
         try (Connection c = getConnection();
-                PreparedStatement pstmt = c.prepareStatement(sql)) {
+             PreparedStatement pstmt = c.prepareStatement(sql)) {
             pstmt.setString(1, userName);
             super.changeUserID(c , SessionUtilisateur.getUserId());   // <-- ajouté
 
@@ -116,7 +118,7 @@ public class UserDAOPostgres extends DataBaseConn implements UserDAO {
         String sql = "SELECT admin FROM utilisateur WHERE login = ?";
 
         try (Connection c = getConnection();
-                PreparedStatement pstmt = c.prepareStatement(sql)) {
+             PreparedStatement pstmt = c.prepareStatement(sql)) {
 
             pstmt.setString(1, user.getUserName());
             ResultSet rs = pstmt.executeQuery();
@@ -130,16 +132,38 @@ public class UserDAOPostgres extends DataBaseConn implements UserDAO {
         }
         return false;
     }
-    
+
+    @Override
+    public boolean isGestionnaire(UserModele user) {
+        String sql = "SELECT gestionnaire FROM utilisateur WHERE login = ?";
+
+        try (Connection c = getConnection();
+             PreparedStatement pstmt = c.prepareStatement(sql)) {
+
+            pstmt.setString(1, user.getUserName());
+            ResultSet rs = pstmt.executeQuery();
+
+            if (rs.next()) {
+                return rs.getBoolean("gestionnaire");
+            }
+
+        } catch (Exception e) {
+            System.err.println("Erreur lecture du rôle gestionnaire : " + e.getMessage());
+        }
+        return false;
+    }
+
     @Override
     public boolean update(UserModele user) {
 
-        String sql = "UPDATE utilisateur SET login = ? WHERE id = ? AND admin = false";
+        // Un compte administrateur n'est jamais modifiable ici ; on change le login et le rôle gestionnaire
+        String sql = "UPDATE utilisateur SET login = ?, gestionnaire = ? WHERE id = ? AND admin = false";
 
         try (Connection c = getConnection();
              PreparedStatement stmt = c.prepareStatement(sql)) {
             stmt.setString(1, user.getUserName());
-            stmt.setInt(2, user.getId());
+            stmt.setBoolean(2, user.isGestionnaire());
+            stmt.setInt(3, user.getId());
             super.changeUserID(c , SessionUtilisateur.getUserId());   // <-- ajouté
 
             // executeUpdate() renvoie le nombre de lignes impactées
@@ -159,7 +183,7 @@ public class UserDAOPostgres extends DataBaseConn implements UserDAO {
         String sql = "SELECT id FROM utilisateur WHERE login = ?";
 
         try (Connection c = getConnection();
-                PreparedStatement pstmt = c.prepareStatement(sql)) {
+             PreparedStatement pstmt = c.prepareStatement(sql)) {
 
             pstmt.setString(1, gestionnaire.getUserName());
             ResultSet rs = pstmt.executeQuery();

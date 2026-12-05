@@ -42,7 +42,8 @@ public class ConnexionController {
         if (userService.verifierIdentifiants(utilisateur)) {
             int id = userService.identifiantDe(utilisateur);
             boolean admin = userService.estAdministrateur(utilisateur);
-            SessionUtilisateur.ouvrirSession(id, admin, login);
+            boolean gestionnaire = userService.estGestionnaire(utilisateur);           // GESTIONNAIRE
+            SessionUtilisateur.ouvrirSession(id, admin, gestionnaire, login);          // GESTIONNAIRE
             // L'ID est aussi propagé côté BDD pour les triggers d'audit (via DataBaseConn).
             txtMotDePasse.clear();
             if (onConnexionReussie != null) {

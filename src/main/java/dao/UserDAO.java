@@ -16,6 +16,8 @@ public interface UserDAO {
 
     boolean isAdmin(UserModele user);
 
+    boolean isGestionnaire(UserModele user);
+
     boolean update(UserModele user);
 
     int getUserID(UserModele gestionnaire);

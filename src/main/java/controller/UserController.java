@@ -7,6 +7,7 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TableColumn;
@@ -19,12 +20,14 @@ public class UserController {
 
     @FXML private TextField txtLogin;
     @FXML private PasswordField txtMotDePasse;
+    @FXML private CheckBox chkGestionnaire;
 
 
     @FXML private TableView<UserModele> tableUtilisateurs;
     @FXML private TableColumn<UserModele, Integer> colId;
     @FXML private TableColumn<UserModele, String> colLogin;
     @FXML private TableColumn<UserModele, String> colAdmin;
+    @FXML private TableColumn<UserModele, String> colGestionnaire;
 
     @FXML private Label lblMessage;
 
@@ -42,14 +45,17 @@ public class UserController {
         colLogin.setCellValueFactory(new PropertyValueFactory<>("userName"));
         colAdmin.setCellValueFactory(cellule -> new SimpleStringProperty(
                 Boolean.TRUE.equals(cellule.getValue().isAdmin()) ? "Oui" : "Non"));
+        colGestionnaire.setCellValueFactory(cellule -> new SimpleStringProperty(
+                Boolean.TRUE.equals(cellule.getValue().isGestionnaire()) ? "Oui" : "Non"));
 
         tableUtilisateurs.setItems(utilisateurs);
 
-        // Un clic sur une ligne recopie le login et le rôle dans le formulaire
+        // Un clic sur une ligne recopie le login et le rôle gestionnaire dans le formulaire
         tableUtilisateurs.getSelectionModel().selectedItemProperty().addListener(
                 (observable, ancien, utilisateur) -> {
                     if (utilisateur != null) {
                         txtLogin.setText(utilisateur.getUserName());
+                        chkGestionnaire.setSelected(Boolean.TRUE.equals(utilisateur.isGestionnaire()));
                         txtMotDePasse.clear();
                     }
                 });
@@ -77,7 +83,7 @@ public class UserController {
             return;
         }
         try {
-            // Sécurité par défaut : un nouveau compte n'est jamais administrateur
+            // Sécurité par défaut : un nouveau compte n'est ni administrateur ni gestionnaire
             userService.ajouterUtilisateur(new UserModele(login, motDePasse, false));
             chargerUtilisateurs();
             viderFormulaire();
@@ -104,9 +110,9 @@ public class UserController {
             return;
         }
         try {
-            // Le mot de passe n'est pas modifié ici (null) : seuls le login et le rôle changent
-            userService.modifierUtilisateur(
-                    new UserModele(login, null, false, selection.getId()));
+            // Le mot de passe n'est pas modifié ici (null) : seuls le login et le rôle gestionnaire changent
+            userService.modifierUtilisateur(new UserModele(
+                    login, null, false, chkGestionnaire.isSelected(), selection.getId()));
             chargerUtilisateurs();
             viderFormulaire();
             lblMessage.setText("Compte modifié : " + login);
@@ -147,6 +153,7 @@ public class UserController {
     private void viderFormulaire() {
         txtLogin.clear();
         txtMotDePasse.clear();
+        chkGestionnaire.setSelected(false);
         tableUtilisateurs.getSelectionModel().clearSelection();
     }
 

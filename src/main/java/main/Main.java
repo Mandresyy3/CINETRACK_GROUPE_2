@@ -10,6 +10,7 @@ import controller.MainController;
 import controller.ReservationController;
 import controller.SalleController;
 import controller.SeanceController;
+import controller.StatistiquesController;                    // GESTIONNAIRE
 import controller.TarifController;
 import controller.UserController;
 import dao.AuditLogDAO;
@@ -28,6 +29,7 @@ import service.FilmService;
 import service.ReservationService;
 import service.SalleService;
 import service.SeanceService;
+import service.StatistiquesService;                          // GESTIONNAIRE
 import service.TarifService;
 import service.UserService;
 import Modele.AuditLogDAOPostgres;
@@ -37,6 +39,7 @@ import Modele.FilmDAOPostgres;
 import Modele.ReservationDAOPostgres;
 import Modele.SalleDAOPostgres;
 import Modele.SeanceDAOPostgres;
+import Modele.StatistiquesDAOPostgres;                       // GESTIONNAIRE
 import Modele.TarifDAOPostgres;
 import Modele.UserDAOPostgres;
 
@@ -90,6 +93,11 @@ public class Main {
         return new AvisService(new AvisDAOPostgres(), new FilmDAOPostgres());
     }
 
+    // GESTIONNAIRE : service des statistiques
+    public static StatistiquesService statistiquesService() {
+        return new StatistiquesService(new StatistiquesDAOPostgres());
+    }
+
     /**
      * Fabrique les contrôleurs JavaFX avec leur Service (utilisée par FXMLLoader via MainApp).
      * Pour chaque nouvel écran, on ajoute une ligne ici.
@@ -135,7 +143,11 @@ public class Main {
             return new AvisController(avisService(), filmService(), clientService());
         }
 
+        // GESTIONNAIRE : écran des statistiques
+        if (type == StatistiquesController.class) {
+            return new StatistiquesController(statistiquesService());
+        }
+
         throw new IllegalArgumentException("Contrôleur inconnu : " + type);
     }
-    //test git desktop
 }

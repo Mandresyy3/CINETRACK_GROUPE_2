@@ -55,6 +55,11 @@ public class UserService {
         return userDAO.isAdmin(user);
     }
 
+    // GESTIONNAIRE : savoir si le compte a accès aux statistiques
+    public boolean estGestionnaire(UserModele user) {
+        return userDAO.isGestionnaire(user);
+    }
+
     public int identifiantDe(UserModele user) {
         return userDAO.getUserID(user);
     }

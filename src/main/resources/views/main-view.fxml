@@ -1,97 +1,80 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ScrollPane?>
-<?import javafx.scene.control.ToggleButton?>
-<?import javafx.scene.control.ToggleGroup?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
 
-<!--
-  Fenêtre principale : barre latérale (logo, liste des écrans, utilisateur) + zone de contenu.
-  Pour ajouter un écran : un bouton nav... ici + un <fx:include> dans le StackPane + une ligne dans MainController.
--->
-<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="controller.MainController" prefWidth="1150" prefHeight="720">
-
-    <fx:define>
-        <ToggleGroup fx:id="nav"/>
-    </fx:define>
-
-    <left>
-        <VBox styleClass="sidebar" spacing="10" prefWidth="170" minWidth="170" maxWidth="170">
-            <BorderPane.margin>
-                <Insets top="12" right="0" bottom="12" left="12"/>
-            </BorderPane.margin>
-
-            <!-- Bandeau du logo (même crème que l'image : le logo s'y fond) -->
-            <VBox styleClass="sidebar-logo" alignment="CENTER">
-                <ImageView fitWidth="130" preserveRatio="true" smooth="true">
-                    <image>
-                        <Image url="@../images/logo.png"/>
-                    </image>
-                </ImageView>
-            </VBox>
-
-            <!-- Liste des écrans : défile seulement si la fenêtre est trop basse -->
-            <ScrollPane styleClass="nav-scroll" fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
-                        VBox.vgrow="ALWAYS">
-                <VBox spacing="2">
-                    <ToggleButton fx:id="navAccueil" text="Accueil" toggleGroup="$nav" selected="true"
-                                  styleClass="nav-item" maxWidth="Infinity"/>
-                    <ToggleButton fx:id="navFilms" text="Films" toggleGroup="$nav"
-                                  styleClass="nav-item" maxWidth="Infinity"/>
-                    <ToggleButton fx:id="navSalles" text="Salles" toggleGroup="$nav"
-                                  styleClass="nav-item" maxWidth="Infinity"/>
-                    <ToggleButton fx:id="navSeances" text="Séances" toggleGroup="$nav"
-                                  styleClass="nav-item" maxWidth="Infinity"/>
-                    <ToggleButton fx:id="navClients" text="Clients" toggleGroup="$nav"
-                                  styleClass="nav-item" maxWidth="Infinity"/>
-                    <ToggleButton fx:id="navTarifs" text="Tarifs" toggleGroup="$nav"
-                                  styleClass="nav-item" maxWidth="Infinity"/>
-                    <ToggleButton fx:id="navReservations" text="Réservations" toggleGroup="$nav"
-                                  styleClass="nav-item" maxWidth="Infinity"/>
-                    <ToggleButton fx:id="navAvis" text="Avis" toggleGroup="$nav"
-                                  styleClass="nav-item" maxWidth="Infinity"/>
-                    <ToggleButton fx:id="navUtilisateurs" text="Utilisateurs" toggleGroup="$nav"
-                                  styleClass="nav-item" maxWidth="Infinity"/>
-                    <ToggleButton fx:id="navHistorique" text="Historique" toggleGroup="$nav"
-                                  styleClass="nav-item" maxWidth="Infinity"/>
-                </VBox>
-            </ScrollPane>
-
-            <!-- Pied : utilisateur connecté et déconnexion -->
-            <VBox styleClass="sidebar-pied" spacing="2">
-                <Label fx:id="lblUtilisateur" styleClass="sidebar-user"/>
-                <Label fx:id="lblRole" styleClass="sidebar-role"/>
-                <Button text="Déconnexion" onAction="#onDeconnexion" styleClass="btn-deconnexion"
-                        maxWidth="Infinity">
-                    <VBox.margin>
-                        <Insets top="8"/>
-                    </VBox.margin>
-                </Button>
-            </VBox>
-        </VBox>
-    </left>
-
-    <!-- Un seul écran visible à la fois ; MainController affiche celui du bouton choisi -->
-    <center>
-        <StackPane fx:id="contenu">
-            <fx:include fx:id="vueAccueil" source="accueil-view.fxml"/>
-            <fx:include fx:id="vueFilms" source="film-view.fxml"/>
-            <fx:include fx:id="vueSalles" source="salle-view.fxml"/>
-            <fx:include fx:id="vueSeances" source="seance-view.fxml"/>
-            <fx:include fx:id="vueClients" source="client-view.fxml"/>
-            <fx:include fx:id="vueTarifs" source="tarif-view.fxml"/>
-            <fx:include fx:id="vueReservations" source="reservation-view.fxml"/>
-            <fx:include fx:id="vueAvis" source="avis-view.fxml"/>
-            <fx:include fx:id="vueUtilisateurs" source="utilisateur-view.fxml"/>
-            <fx:include fx:id="vueHistorique" source="audit-view.fxml"/>
-        </StackPane>
-    </center>
-</BorderPane>
+<TabPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+         fx:id="tabPane" fx:controller="controller.MainController"
+         side="LEFT" tabMinWidth="45" tabMinHeight="140"
+         tabClosingPolicy="UNAVAILABLE" prefWidth="1000" prefHeight="650">
+    <tabs>
+        <Tab>
+            <graphic><Label text="Accueil" styleClass="onglet"/></graphic>
+            <content>
+                <fx:include source="accueil-view.fxml"/>
+            </content>
+        </Tab>
+        <Tab>
+            <graphic><Label text="Films" styleClass="onglet"/></graphic>
+            <content>
+                <fx:include source="film-view.fxml"/>
+            </content>
+        </Tab>
+        <Tab fx:id="tabSalles">
+            <graphic><Label text="Salles" styleClass="onglet"/></graphic>
+            <content>
+                <fx:include source="salle-view.fxml"/>
+            </content>
+        </Tab>
+        <Tab>
+            <graphic><Label text="Séances" styleClass="onglet"/></graphic>
+            <content>
+                <fx:include source="seance-view.fxml"/>
+            </content>
+        </Tab>
+        <Tab>
+            <graphic><Label text="Clients" styleClass="onglet"/></graphic>
+            <content>
+                <fx:include source="client-view.fxml"/>
+            </content>
+        </Tab>
+        <Tab>
+            <graphic><Label text="Tarifs" styleClass="onglet"/></graphic>
+            <content>
+                <fx:include source="tarif-view.fxml"/>
+            </content>
+        </Tab>
+        <Tab>
+            <graphic><Label text="Réservations" styleClass="onglet"/></graphic>
+            <content>
+                <fx:include source="reservation-view.fxml"/>
+            </content>
+        </Tab>
+        <Tab>
+            <graphic><Label text="Avis" styleClass="onglet"/></graphic>
+            <content>
+                <fx:include source="avis-view.fxml"/>
+            </content>
+        </Tab>
+        <!-- GESTIONNAIRE : onglet des statistiques -->
+        <Tab fx:id="tabStatistiques">
+            <graphic><Label text="Statistiques" styleClass="onglet"/></graphic>
+            <content>
+                <fx:include source="statistiques-view.fxml"/>
+            </content>
+        </Tab>
+        <Tab fx:id="tabUtilisateurs">
+            <graphic><Label text="Utilisateurs" styleClass="onglet"/></graphic>
+            <content>
+                <fx:include source="utilisateur-view.fxml"/>
+            </content>
+        </Tab>
+        <Tab fx:id="tabHistorique">
+            <graphic><Label text="Historique" styleClass="onglet"/></graphic>
+            <content>
+                <fx:include source="audit-view.fxml"/>
+            </content>
+        </Tab>
+    </tabs>
+</TabPane>
