@@ -2,9 +2,9 @@ package main;
 
 import java.util.List;
 
-import Modele.AuditLogDAOPostgres;
+import dao.postgres.AuditLogDAOPostgres;
 import Modele.AuditLogModele;
-import Modele.UserDAOPostgres;
+import dao.postgres.UserDAOPostgres;
 import Modele.UserModele;
 import util.SessionUtilisateur;
 

@@ -1,9 +1,10 @@
-package Modele;
+package dao.postgres;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import Connexion.DataBaseConn;
+import Connexion.DatabaseConnection;
+import Modele.UserModele;
 import dao.UserDAO;
 import util.SessionUtilisateur;
 
@@ -13,7 +14,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 
-public class UserDAOPostgres extends DataBaseConn implements UserDAO {
+public class UserDAOPostgres extends DatabaseConnection implements UserDAO {
     // objet pour hasher les mots de passe
 
     public UserDAOPostgres() {

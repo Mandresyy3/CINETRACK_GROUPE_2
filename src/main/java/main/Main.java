@@ -13,15 +13,6 @@ import controller.SeanceController;
 import controller.StatistiquesController;                    // GESTIONNAIRE
 import controller.TarifController;
 import controller.UserController;
-import dao.AuditLogDAO;
-import dao.AvisDAO;
-import dao.ClientDAO;
-import dao.FilmDAO;
-import dao.ReservationDAO;
-import dao.SalleDAO;
-import dao.SeanceDAO;
-import dao.TarifDAO;
-import dao.UserDAO;
 import service.AuditLogService;
 import service.AvisService;
 import service.ClientService;
@@ -32,16 +23,16 @@ import service.SeanceService;
 import service.StatistiquesService;                          // GESTIONNAIRE
 import service.TarifService;
 import service.UserService;
-import Modele.AuditLogDAOPostgres;
-import Modele.AvisDAOPostgres;
-import Modele.ClientDAOPostgres;
-import Modele.FilmDAOPostgres;
-import Modele.ReservationDAOPostgres;
-import Modele.SalleDAOPostgres;
-import Modele.SeanceDAOPostgres;
-import Modele.StatistiquesDAOPostgres;                       // GESTIONNAIRE
-import Modele.TarifDAOPostgres;
-import Modele.UserDAOPostgres;
+import dao.postgres.AuditLogDAOPostgres;
+import dao.postgres.AvisDAOPostgres;
+import dao.postgres.ClientDAOPostgres;
+import dao.postgres.FilmDAOPostgres;
+import dao.postgres.ReservationDAOPostgres;
+import dao.postgres.SalleDAOPostgres;
+import dao.postgres.SeanceDAOPostgres;
+import dao.postgres.StatistiquesDAOPostgres;                       // GESTIONNAIRE
+import dao.postgres.TarifDAOPostgres;
+import dao.postgres.UserDAOPostgres;
 
 /**
  * Assemblage unique des dépendances (injection de dépendances manuelle).

@@ -1,4 +1,4 @@
-package Modele;
+package dao.postgres;
 
 import java.sql.Connection;
 import java.sql.Date;
@@ -8,11 +8,15 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-import Connexion.DataBaseConn;
+import Connexion.DatabaseConnection;
+import Modele.Granularite;
+import Modele.StatChiffreAffaires;
+import Modele.StatFilm;
+import Modele.StatOccupation;
 import dao.StatistiquesDAO;
 import exceptions.AccesDonneesException;
 
-public class StatistiquesDAOPostgres extends DataBaseConn implements StatistiquesDAO {
+public class StatistiquesDAOPostgres extends DatabaseConnection implements StatistiquesDAO {
 
     @Override
     public List<StatFilm> filmsLesPlusReserves(LocalDate debut, LocalDate fin, int limite) {

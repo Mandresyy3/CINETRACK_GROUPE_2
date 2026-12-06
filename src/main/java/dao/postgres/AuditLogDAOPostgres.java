@@ -1,15 +1,17 @@
-package Modele;
+package dao.postgres;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.List;
+
+import Modele.AuditLogModele;
 import dao.AuditLogDAO;
 
-import Connexion.DataBaseConn;
+import Connexion.DatabaseConnection;
 
-public class AuditLogDAOPostgres extends DataBaseConn implements AuditLogDAO {
+public class AuditLogDAOPostgres extends DatabaseConnection implements AuditLogDAO {
 
     @Override
     public List<AuditLogModele> getAll() {

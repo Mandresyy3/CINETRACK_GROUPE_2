@@ -1,15 +1,17 @@
-package Modele;
+package dao.postgres;
 
 import java.sql.*;
+
+import Modele.Film;
 import dao.FilmDAO;
 import java.util.ArrayList;
 import java.util.List;
-import Connexion.DataBaseConn;
+import Connexion.DatabaseConnection;
 import util.SessionUtilisateur;
 import exceptions.FilmIntrouvableException;
 import exceptions.NoteInvalideException;
 
-public class FilmDAOPostgres extends DataBaseConn implements FilmDAO {
+public class FilmDAOPostgres extends DatabaseConnection implements FilmDAO {
 
     // -------------------------------------------------------------------------
     // findAll

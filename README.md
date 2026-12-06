@@ -133,7 +133,7 @@ Une classe ne crée pas ses dépendances avec `new` : elle les **reçoit par son
 
 ### Ajouter un écran
 
-1. Créer `src/main/resources/views/xxx-view.fxml` avec `fx:controller="controller.XxxController"`.
+1. Créer `src/main/resources/view` avec `fx:controller="controller.XxxController"`.
 2. Créer `controller/XxxController.java` : le constructeur reçoit le Service ; les composants du FXML sont des champs `@FXML` de même nom que leur `fx:id`.
 3. Ajouter, dans `Main`, une ligne `if (type == XxxController.class) return new XxxController(...)` dans `creerControleur`.
 4. Ajouter un onglet avec `<fx:include source="xxx-view.fxml"/>` dans `main-view.fxml`.
@@ -239,7 +239,7 @@ Fichiers qui ne doivent **jamais** être envoyés : `.env`, `.idea/`, `target/`.
 - [x] Model
 - [x] DAO Interface (`dao/`)
 - [x] DAO Impl JDBC/PostgreSQL (`XxxDAOPostgres`)
-- [x] Connexion à PostgreSQL (`.env` et `DataBaseConn`)
+- [x] Connexion à PostgreSQL (`.env` et `DatabaseConnection`)
 - [x] Service
 - [x] Injection de dépendances (assemblage dans `Main`)
 - [x] Contrôleurs JavaFX et FXML (connexion, accueil, films, salles, séances, utilisateurs, historique)

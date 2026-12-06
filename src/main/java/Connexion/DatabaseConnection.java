@@ -6,7 +6,7 @@ import java.sql.PreparedStatement;
 
 import util.EnvLoader;
 
-public abstract class DataBaseConn {
+public abstract class DatabaseConnection {
 
     public Connection getConnection() throws Exception {
 

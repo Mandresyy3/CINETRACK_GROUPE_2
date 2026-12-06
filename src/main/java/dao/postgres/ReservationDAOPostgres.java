@@ -1,15 +1,17 @@
-package Modele;
+package dao.postgres;
 
 import java.sql.*;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
+
+import Modele.Reservation;
 import dao.ReservationDAO;
-import Connexion.DataBaseConn;
+import Connexion.DatabaseConnection;
 import util.SessionUtilisateur;
 
-public class ReservationDAOPostgres extends DataBaseConn implements ReservationDAO {
+public class ReservationDAOPostgres extends DatabaseConnection implements ReservationDAO {
 
     @Override
     public List<Reservation> findAll() {

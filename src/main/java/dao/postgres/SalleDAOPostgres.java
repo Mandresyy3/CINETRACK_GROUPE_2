@@ -1,13 +1,15 @@
-package Modele;
+package dao.postgres;
 
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
+
+import Modele.Salle;
 import dao.SalleDAO;
-import Connexion.DataBaseConn;
+import Connexion.DatabaseConnection;
 import util.SessionUtilisateur;
 
-public class SalleDAOPostgres extends DataBaseConn implements SalleDAO {
+public class SalleDAOPostgres extends DatabaseConnection implements SalleDAO {
 
     @Override
     public List<Salle> findAll() {

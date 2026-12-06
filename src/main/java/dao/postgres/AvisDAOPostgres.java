@@ -1,14 +1,16 @@
-package Modele;
+package dao.postgres;
 
 import java.sql.*;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
+
+import Modele.Avis;
 import dao.AvisDAO;
-import Connexion.DataBaseConn;
+import Connexion.DatabaseConnection;
 import util.SessionUtilisateur;
 
-public class AvisDAOPostgres extends DataBaseConn implements AvisDAO {
+public class AvisDAOPostgres extends DatabaseConnection implements AvisDAO {
 
     @Override
     public List<Avis> findByFilm(int idFilm) {

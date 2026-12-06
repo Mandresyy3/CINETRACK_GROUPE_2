@@ -1,14 +1,16 @@
-package Modele;
+package dao.postgres;
 
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
+
+import Modele.Seance;
 import dao.SeanceDAO;
 
-import Connexion.DataBaseConn;
+import Connexion.DatabaseConnection;
 import util.SessionUtilisateur;
 
-public class SeanceDAOPostgres extends DataBaseConn implements SeanceDAO {
+public class SeanceDAOPostgres extends DatabaseConnection implements SeanceDAO {
 
     // -------------------------------------------------------------------------
     // findAll

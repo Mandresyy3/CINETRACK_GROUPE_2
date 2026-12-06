@@ -29,7 +29,7 @@ public class MainApp extends Application {
 
     /** Première fenêtre : la connexion. */
     private void afficherConnexion(Stage stage) throws IOException {
-        FXMLLoader loader = chargeur("/views/connexion-view.fxml");
+        FXMLLoader loader = chargeur("/view/connexion-view.fxml");
         Parent racine = loader.load();
         Scene scene = creerScene(racine);
 
@@ -45,7 +45,7 @@ public class MainApp extends Application {
     /** Fenêtre principale (barre latérale + écrans), affichée après la connexion. */
     private void afficherApplication(Stage stage) {
         try {
-            FXMLLoader loader = chargeur("/views/main-view.fxml");
+            FXMLLoader loader = chargeur("/view/main-view.fxml");
             Parent racine = loader.load();
 
             // Le bouton « Déconnexion » de la barre latérale ramène à l'écran de connexion

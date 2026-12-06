@@ -1,14 +1,16 @@
-package Modele;
+package dao.postgres;
 
 import java.sql.*;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
+
+import Modele.Client;
 import dao.ClientDAO;
-import Connexion.DataBaseConn;
+import Connexion.DatabaseConnection;
 import util.SessionUtilisateur;
 
-public class ClientDAOPostgres extends DataBaseConn implements ClientDAO {
+public class ClientDAOPostgres extends DatabaseConnection implements ClientDAO {
 
     @Override
     public List<Client> findAll() {

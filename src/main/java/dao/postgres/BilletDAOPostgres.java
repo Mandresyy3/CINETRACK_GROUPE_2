@@ -1,13 +1,15 @@
-package Modele;
+package dao.postgres;
 
 import java.sql.*;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
-import dao.BilletDAO;
-import Connexion.DataBaseConn;
 
-public class BilletDAOPostgres extends DataBaseConn implements BilletDAO {
+import Modele.Billet;
+import dao.BilletDAO;
+import Connexion.DatabaseConnection;
+
+public class BilletDAOPostgres extends DatabaseConnection implements BilletDAO {
 
     @Override
     public List<Billet> findByReservation(int idReservation) {
